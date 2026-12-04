@@ -1,120 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/chatback"
-    tools:context=".chatwindo">
+    android:background="@drawable/chatback">
 
-    <!-- PROFILE / CHAT HEADER     -->
+    <!-- CHAT HEADER -->
     <LinearLayout
         android:id="@+id/ll1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:padding="8dp"
         android:gravity="center">
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/profileimgg"
-            android:layout_width="@dimen/_80sdp"
-            android:layout_height="@dimen/_80sdp"
-            android:layout_marginTop="@dimen/_7sdp"
-            android:src="@drawable/photocamera"
-            app:civ_border_color="@color/white"
-            app:civ_border_width="@dimen/_2sdp" />
-
-        <TextView
-            android:id="@+id/recivername"
+        <!-- PROFILE AND NAME -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_10sdp"
-            android:gravity="center"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Keerthana"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_15sdp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="4dp">
 
-        <ImageView
-            android:id="@+id/searchMessage"
-            android:layout_width="@dimen/_30sdp"
-            android:layout_height="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginBottom="@dimen/_5sdp"
-            android:src="@drawable/search"
-            android:contentDescription="Search Messages"
-            android:clickable="true"
-            android:focusable="true" />
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileimgg"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/photocamera"
+                app:civ_border_width="1dp"
+                app:civ_border_color="#303A67" />
 
+            <TextView
+                android:id="@+id/recivername"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Chat"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- SEMANTIC SEARCH BUTTON -->
+            <ImageView
+                android:id="@+id/searchMessage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:contentDescription="Search messages"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@android:color/white" />
+
+        </LinearLayout>
+
+        <!-- AI CHAT SUMMARY BUTTON -->
+        <Button
+            android:id="@+id/summarizeChatButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="6dp"
+            android:visibility="visible"
+            android:text="✨ Summarize Chat"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#303A67"
+            android:contentDescription="Summarize this conversation" />
+
+        <!-- SUMMARY HISTORY BUTTON -->
+        <Button
+            android:id="@+id/summaryHistoryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"
+            android:text="📚 Summary History"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#455A64"
+            android:contentDescription="View saved chat summaries" />
+
+        <!-- AUTOMATIC CONVERSATION CATEGORIZATION BUTTON -->
+        <Button
+            android:id="@+id/categorizeChatButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"
+            android:text="🏷 Categorize Chat"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#6A4C93"
+            android:contentDescription="Automatically categorize this conversation" />
+
+        <Button
+            android:id="@+id/smartRemindersButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"
+            android:text="🔔 Smart Reminders"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#388E3C"
+            android:contentDescription="Extract tasks and deadlines from this conversation" />
     </LinearLayout>
 
-    <!-- MESSAGE LIST              -->
+    <!-- CHAT MESSAGES -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/msgadpter"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:padding="@dimen/_10sdp"
-        android:scrollbars="vertical" />
+        android:padding="8dp" />
 
-    <!-- MESSAGE INPUT             -->
+    <!-- MESSAGE INPUT -->
     <LinearLayout
         android:id="@+id/ll2"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_45sdp"
-        android:layout_marginStart="@dimen/_2sdp"
-        android:layout_marginEnd="@dimen/_2sdp"
-        android:layout_marginBottom="@dimen/_2sdp"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="8dp">
 
-        <!-- Message box -->
-        <androidx.cardview.widget.CardView
+        <EditText
+            android:id="@+id/textmsg"
             android:layout_width="0dp"
-            android:layout_height="@dimen/_35sdp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="@dimen/_4sdp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginEnd="@dimen/_7sdp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="@dimen/_25sdp">
+            android:hint="Type a message..."
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLines="4"
+            android:minHeight="48dp"
+            android:padding="12dp"
+            android:textColor="@android:color/white"
+            android:textColorHint="#CCCCCC"
+            android:backgroundTint="@android:color/white" />
 
-            <EditText
-                android:id="@+id/textmsg"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginStart="@dimen/_20sdp"
-                android:layout_marginEnd="@dimen/_10sdp"
-                android:background="@null"
-                android:fontFamily="@font/poppins_regular"
-                android:hint="Type The Messages..."
-                android:inputType="textCapSentences|textMultiLine"
-                android:maxLines="3"
-                android:paddingStart="13dp"
-                android:paddingEnd="5dp" />
-
-        </androidx.cardview.widget.CardView>
-
-
-        <!-- Send button -->
         <androidx.cardview.widget.CardView
             android:id="@+id/sendbtnn"
-            android:layout_width="@dimen/_35sdp"
-            android:layout_height="@dimen/_35sdp"
-            android:layout_marginTop="@dimen/_5sdp"
-            android:layout_marginEnd="@dimen/_5sdp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="@dimen/_25sdp">
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            app:cardBackgroundColor="#303A67"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="3dp">
 
             <ImageView
-                android:layout_width="@dimen/_15sdp"
-                android:layout_height="@dimen/_15sdp"
-                android:layout_gravity="center"
-                android:background="@drawable/sendbut"
-                android:contentDescription="Send" />
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:contentDescription="Send message"
+                android:src="@android:drawable/ic_menu_send"
+                app:tint="@android:color/white" />
 
         </androidx.cardview.widget.CardView>
 
